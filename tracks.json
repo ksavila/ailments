@@ -1,0 +1,63 @@
+{
+  "artist": "Makers",
+  "title": "Ailments",
+  "updated": "2026-12-11",
+  "tracks": [
+    {
+      "number": 1,
+      "title": "Homebound",
+      "file": "assets/audio/01 - Homebound.mp3",
+      "version": "8b2a2a2b",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 2,
+      "title": "Facing the Fight",
+      "file": "assets/audio/02 - Facing the Fight.mp3",
+      "version": "e7c87bef",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 3,
+      "title": "Evolved Destruction",
+      "file": "assets/audio/03 - Evolved Destruction.mp3",
+      "version": "38861495",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 4,
+      "title": "Sirens (The End of the World)",
+      "file": "assets/audio/04 - Sirens (The End of the World).mp3",
+      "version": "1e4771be",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 5,
+      "title": "Peace Beyond Earth (Feat. Nicholas Viramontes)",
+      "file": "assets/audio/05 - Peace Beyond Earth (Feat. Nicholas Viramontes).mp3",
+      "version": "cff7aa93",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 6,
+      "title": "Alien",
+      "file": "assets/audio/06 - Alien.mp3",
+      "version": "cbe738b7",
+      "stage": "wip",
+      "note": ""
+    },
+    {
+      "number": 7,
+      "title": "My Fall",
+      "file": "assets/audio/07 - My Fall.mp3",
+      "version": "659e091f",
+      "stage": "wip",
+      "note": ""
+    }
+  ]
+}

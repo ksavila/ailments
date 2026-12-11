@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Makers — Ailments (Remaster)</title>
+  <meta name="description" content="Remaster progress for the Ailments EP by Makers.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a2230">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=__BUILD__">
+</head>
+<body>
+  <header class="hero">
+    <canvas id="vis" aria-hidden="true"></canvas>
+    <div class="hero-title">
+      <h1>
+        <span class="band">Makers</span>
+        <span class="record">Ailments &ndash; EP</span>
+      </h1>
+      <p class="tag">Remaster in progress</p>
+    </div>
+  </header>
+
+  <main>
+    <aside class="side">
+      <img class="cover" src="assets/cover.jpg" alt="Ailments EP cover art" width="1000" height="1000">
+      <p class="summary" id="summary"></p>
+    </aside>
+    <section class="tracks" aria-labelledby="tracks-h">
+      <h2 id="tracks-h">Tracks</h2>
+      <ol id="tracklist"></ol>
+    </section>
+  </main>
+
+  <div class="player" role="region" aria-label="Music player">
+    <div class="now">
+      <img src="assets/icon.png" alt="" width="44" height="44">
+      <div class="now-text">
+        <div class="now-title" id="now-title">&nbsp;</div>
+        <div class="now-sub" id="now-sub">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="prev" type="button" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+      </button>
+      <button id="play" type="button" class="play" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button id="next" type="button" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+      </button>
+    </div>
+
+    <div class="seek">
+      <span id="cur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" disabled>
+      <span id="dur">0:00</span>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script type="module" src="app.js?v=__BUILD__"></script>
+</body>
+</html>
