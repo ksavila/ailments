@@ -33,4 +33,4 @@ Cache busting happens in that workflow:
 
 ## Audio quality
 
-The mp3s are served and decoded as-is by the browser. The Web Audio graph passes the signal straight to the output and only taps it for the visualizer; there's no gain, EQ or re-encoding in the path.
+The mp3s are served as-is and played by a plain `<audio>` element. Nothing sits in the playback path: no Web Audio routing, gain, EQ or re-encoding. The visualizer works from a separate copy of the track that it fetches and decodes itself (`analysis.js`), so each played track is downloaded twice.

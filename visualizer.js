@@ -4,7 +4,7 @@
 
 const TAU = Math.PI * 2;
 const F_MIN = 45;
-const F_MAX = 13000;
+const F_MAX = 10500;
 
 const gauss = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2);
 // Ridge lines as a fraction of canvas height, for x in 0..1.

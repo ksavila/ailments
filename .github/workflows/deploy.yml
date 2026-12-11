@@ -30,7 +30,7 @@ jobs:
           python3 sync_tracks.py
 
           mkdir _site
-          cp -r index.html style.css app.js visualizer.js tracks.json assets _site/
+          cp -r index.html style.css app.js visualizer.js analysis.js tracks.json assets _site/
 
           # Cache busting: stamp the commit hash onto every code/data URL.
           sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" _site/index.html _site/app.js

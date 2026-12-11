@@ -1,6 +1,7 @@
 // Every __BUILD__ is replaced with the commit hash by the deploy workflow,
 // so each deploy gets fresh URLs. Locally it stays as-is, which is harmless.
 import { createVisualizer } from './visualizer.js?v=__BUILD__';
+import { createAnalysis } from './analysis.js?v=__BUILD__';
 
 // tracks.json is generated from the mp3 filenames by sync_tracks.py.
 const album = await fetch('tracks.json?v=__BUILD__', { cache: 'no-cache' }).then((r) => r.json());
@@ -34,35 +35,10 @@ let scrubbing = false;
 
 const vis = createVisualizer($('vis'));
 
-/* ---------- audio graph ----------
- * The <audio> element does the decoding and streaming. Its output is routed
- * through Web Audio untouched (straight to the destination, unity gain); the
- * analyser is a side branch that only listens, so nothing here alters the sound.
- */
-let ctx = null;
-
-function ensureGraph() {
-  if (ctx) return;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) return; // plain <audio> playback still works, just no visualizer
-  try {
-    const c = new AC({ latencyHint: 'playback' });
-    const source = c.createMediaElementSource(audio);
-    const analyser = c.createAnalyser();
-    analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.78;
-    source.connect(c.destination);
-    source.connect(analyser);
-    vis.setAnalyser(analyser);
-    ctx = c;
-  } catch (err) {
-    console.warn('Web Audio unavailable, visualizer disabled', err);
-  }
-}
-
-function wake() {
-  if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
-}
+// Playback is the plain <audio> element, untouched. The visualizer gets its
+// data from a separately decoded copy of the track (see analysis.js).
+const analysis = createAnalysis(audio);
+vis.setAnalyser(analysis);
 
 /* ---------- helpers ---------- */
 
@@ -179,8 +155,7 @@ function setBusy(on) {
 }
 
 function play() {
-  ensureGraph();
-  wake();
+  analysis.load(tracks[loaded].url);
   if (audio.readyState < 3) setBusy(true);
   audio.play().catch(() => {});
 }
@@ -342,10 +317,6 @@ audio.addEventListener('error', () => {
     nowSub.textContent = "Couldn't load this track. Try again";
   }
   refresh();
-});
-
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !audio.paused) wake();
 });
 
 document.addEventListener('keydown', (e) => {
